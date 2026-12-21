@@ -301,8 +301,11 @@ def generate_sequence(p_matrix, start_id, length, rng):
         seq.append(sample_next_token(p_matrix, idx, rng))
     return np.array(seq)
 
-# Step 53 - decode_generated_sequence (not yet solved)
-# TODO: implement
+# Step 53 - decode_generated_sequence
+def decode_generated_sequence(ids, itos):
+    """Decode a generated 1D array/list of token ids into a string via itos."""
+    # turn ids into a readable string using itos
+    return decode_ids(ids, itos)
 
 # Step 54 - log_prob_of_pair (not yet solved)
 # TODO: implement
