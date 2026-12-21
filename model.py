@@ -219,8 +219,17 @@ def get_batch(data, block_size, batch_size, rng):
 
     return X, Y
 
-# Step 45 - allocate_count_matrix (not yet solved)
-# TODO: implement
+# Step 45 - allocate_count_matrix
+import numpy as np
+
+def allocate_count_matrix(vocab_size):
+    """Allocate a (V, V) integer zero matrix for bigram counts."""
+    # return a (vocab_size, vocab_size) integer array of zeros.
+    shape = (vocab_size, vocab_size)
+
+    counts = np.zeros(shape, dtype=int)
+
+    return counts
 
 # Step 46 - loop_fill_counts (not yet solved)
 # TODO: implement
