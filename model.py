@@ -314,8 +314,17 @@ def log_prob_of_pair(p_matrix, current_id, next_id):
     # pick out P[current_id, next_id] and return its natural log
     return np.log(p_matrix[current_id, next_id])
 
-# Step 55 - sum_negative_log_probs (not yet solved)
-# TODO: implement
+# Step 55 - sum_negative_log_probs
+def sum_negative_log_probs(p_matrix, data):
+    #  sum the negative log probabilities of all consecutive bigrams in data
+    sum_neg_log_prob = 0
+
+    for i in range(len(data) - 1):
+        curr = data[i]
+        nxt = data[i+1]
+        sum_neg_log_prob += - log_prob_of_pair(p_matrix, curr, nxt)
+
+    return sum_neg_log_prob
 
 # Step 56 - average_nll (not yet solved)
 # TODO: implement
