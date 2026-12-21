@@ -145,8 +145,13 @@ def encode_corpus_to_int_array(text, stoi):
     # map every character in text through stoi and return as a 1D int64 array
     return np.array(encode_string(text, stoi), dtype=np.int64)
 
-# Step 36 - pick_split_point (not yet solved)
-# TODO: implement
+# Step 36 - pick_split_point
+def pick_split_point(n, train_frac):
+    """Return integer split index so data[:idx] is train and data[idx:] is val."""
+    # compute the integer split index from n and train_frac
+    split_idx = (n * train_frac)
+
+    return int(split_idx)
 
 # Step 37 - slice_train_and_val (not yet solved)
 # TODO: implement
