@@ -51,8 +51,11 @@ def decode_int(token_id, itos):
     
     return itos[token_id]
 
-# Step 7 - decode_ids (not yet solved)
-# TODO: implement
+# Step 7 - decode_ids
+def decode_ids(ids, itos):
+    """Decode a list of token ids into a string using itos."""
+    # map each id through decode_int and join the characters into one string.
+    return ''.join(decode_int(idx, itos) for idx in ids)
 
 # Step 8 - make_1d_array (not yet solved)
 # TODO: implement
@@ -135,8 +138,12 @@ def decode_int(token_id, itos):
 # Step 34 - read_text_file (not yet solved)
 # TODO: implement
 
-# Step 35 - encode_corpus_to_int_array (not yet solved)
-# TODO: implement
+# Step 35 - encode_corpus_to_int_array
+import numpy as np
+def encode_corpus_to_int_array(text, stoi):
+    """Convert the corpus string into a 1D NumPy int64 array of token ids."""
+    # map every character in text through stoi and return as a 1D int64 array
+    return np.array(encode_string(text, stoi), dtype=np.int64)
 
 # Step 36 - pick_split_point (not yet solved)
 # TODO: implement

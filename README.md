@@ -16,7 +16,7 @@ python scaffold.py
 - [x] **4.** encode_char
 - [x] **5.** encode_string
 - [x] **6.** decode_int
-- [ ] **7.** decode_ids
+- [x] **7.** decode_ids
 - [ ] **8.** make_1d_array
 - [ ] **9.** get_array_shape
 - [ ] **10.** get_array_dtype
@@ -44,7 +44,7 @@ python scaffold.py
 - [ ] **32.** stable_softmax_1d
 - [ ] **33.** stable_softmax_2d_rowwise
 - [ ] **34.** read_text_file
-- [ ] **35.** encode_corpus_to_int_array
+- [x] **35.** encode_corpus_to_int_array
 - [ ] **36.** pick_split_point
 - [ ] **37.** slice_train_and_val
 - [ ] **38.** pick_block_size
