@@ -365,8 +365,14 @@ def logits_to_probs_rowwise(logits):
 # Step 64 - gather_correct_token_probs (not yet solved)
 # TODO: implement
 
-# Step 65 - cross_entropy_loss (not yet solved)
-# TODO: implement
+# Step 65 - cross_entropy_loss
+import numpy as np
+
+def cross_entropy_loss(probs, targets):
+    """Mean negative log-likelihood over a batch."""
+    # gather correct-token probs, take log, average the negatives
+    rows = np.arange(len(targets))
+    return np.mean(- np.log(probs[rows, targets]))
 
 # Step 66 - derive_dlogits_on_paper (not yet solved)
 # TODO: implement
