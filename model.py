@@ -69,8 +69,13 @@ def decode_ids(ids, itos):
 # Step 11 - make_2d_zeros (not yet solved)
 # TODO: implement
 
-# Step 12 - make_2d_random (not yet solved)
-# TODO: implement
+# Step 12 - make_2d_random
+import numpy as np
+
+def make_2d_random(rows, cols, seed):
+    """Return a (rows, cols) array of uniform floats in [0, 1) seeded by `seed`."""
+    # build a seeded RNG and draw a (rows, cols) uniform sample in [0, 1).
+    return np.random.default_rng(seed).random((rows, cols))
 
 # Step 13 - index_element (not yet solved)
 # TODO: implement
@@ -531,8 +536,14 @@ def add_token_and_positional_embeddings(token_emb, pos_emb):
 # Step 98 - embedding_sum_backward (not yet solved)
 # TODO: implement
 
-# Step 99 - create_qkv_projections (not yet solved)
-# TODO: implement
+# Step 99 - create_qkv_projections
+def create_qkv_projections(d_model, d_head, scale=0.02):
+    # return a dict with 'Wq','Wk','Wv', each of shape (d_model, d_head)
+    Wk = np.random.default_rng(0).random((d_model, d_head)) * scale
+    Wq = np.random.default_rng(1).random((d_model, d_head)) * scale
+    Wv = np.random.default_rng(2).random((d_model, d_head)) * scale
+
+    return {'Wk': Wk, 'Wq': Wq, 'Wv': Wv}
 
 # Step 100 - compute_query (not yet solved)
 # TODO: implement

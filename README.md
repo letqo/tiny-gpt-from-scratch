@@ -21,7 +21,7 @@ python scaffold.py
 - [ ] **9.** get_array_shape
 - [ ] **10.** get_array_dtype
 - [ ] **11.** make_2d_zeros
-- [ ] **12.** make_2d_random
+- [x] **12.** make_2d_random
 - [ ] **13.** index_element
 - [ ] **14.** slice_row
 - [ ] **15.** slice_column
@@ -108,7 +108,7 @@ python scaffold.py
 - [x] **96.** slice_positional_embedding
 - [x] **97.** add_token_and_positional_embeddings
 - [ ] **98.** embedding_sum_backward
-- [ ] **99.** create_qkv_projections
+- [x] **99.** create_qkv_projections
 - [ ] **100.** compute_query
 - [ ] **101.** compute_key
 - [ ] **102.** compute_value
