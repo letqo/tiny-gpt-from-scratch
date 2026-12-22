@@ -756,8 +756,21 @@ def merge_heads_to_d_model(x_heads_back):
     d_model = n_heads * d_head
     return x_heads_back.reshape(B, T, d_model)
 
-# Step 129 - multihead_output_projection_forward (not yet solved)
-# TODO: implement
+# Step 129 - multihead_output_projection_forward
+def multihead_output_projection_forward(merged, w_out, b_out):
+    """Project the merged multi-head output through the output linear layer.
+
+    Inputs:
+      merged: (B, T, d_model)
+      w_out:  (d_model, d_model)
+      b_out:  (d_model,)
+    Returns dict with keys {'out', 'cache'}; cache holds {'merged', 'w_out'}.
+    """
+    # project merged through w_out, add b_out, and stash inputs in the cache.
+    out = merged @ w_out + b_out
+    cache = {'merged': merged, 'w_out': w_out}
+
+    return {'out': out, 'cache': cache}
 
 # Step 130 - multihead_reshape_transpose_backward (not yet solved)
 # TODO: implement
