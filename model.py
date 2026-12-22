@@ -522,8 +522,11 @@ def slice_positional_embedding(positional_matrix, seq_len):
     # return the leading seq_len rows of positional_matrix as a (seq_len, d_model) array.
     return positional_matrix[:seq_len]
 
-# Step 97 - add_token_and_positional_embeddings (not yet solved)
-# TODO: implement
+# Step 97 - add_token_and_positional_embeddings
+def add_token_and_positional_embeddings(token_emb, pos_emb):
+    """Sum token embeddings (B,T,d_model) and positional embeddings (T,d_model)."""
+    # combine token and positional embeddings into a single (B,T,d_model) tensor
+    return token_emb + pos_emb
 
 # Step 98 - embedding_sum_backward (not yet solved)
 # TODO: implement
