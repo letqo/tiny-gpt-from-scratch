@@ -682,8 +682,13 @@ def reshape_to_heads(x, n_heads, d_head):
     rows, cols, _ = x.shape
     return x.reshape(rows, cols, n_heads, d_head)
 
-# Step 120 - transpose_heads_to_front (not yet solved)
-# TODO: implement
+# Step 120 - transpose_heads_to_front
+import numpy as np
+
+def transpose_heads_to_front(x_heads):
+    """Transpose (B, T, n_heads, d_head) to (B, n_heads, T, d_head)."""
+    # move the heads axis in front of the time axis
+    return x_heads.transpose(0, 2, 1, 3)
 
 # Step 121 - get_multihead_n_heads (not yet solved)
 # TODO: implement
