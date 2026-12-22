@@ -392,8 +392,15 @@ def compute_dlogits(probs, targets):
 # Step 69 - compute_dw_scatter_add (not yet solved)
 # TODO: implement
 
-# Step 70 - sgd_update_w (not yet solved)
-# TODO: implement
+# Step 70 - sgd_update_w
+import numpy as np
+
+def sgd_update_w(w, dw, learning_rate):
+    """Apply one SGD step: return w - learning_rate * dw as a new array."""
+    # subtract the scaled gradient from the weights and return the new matrix
+    new_w = w - learning_rate * dw
+
+    return new_w
 
 # Step 71 - run_one_training_step (not yet solved)
 # TODO: implement
