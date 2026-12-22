@@ -352,8 +352,15 @@ def forward_logits_lookup(w, ids):
     # return the logits for a batch of token ids by direct row lookup into W.
     return w[ids]
 
-# Step 63 - logits_to_probs_rowwise (not yet solved)
-# TODO: implement
+# Step 63 - logits_to_probs_rowwise
+import numpy as np
+
+def logits_to_probs_rowwise(logits):
+    # convert a (B, V) logits matrix into a row-wise probability matrix
+    max_logits = np.max(logits, axis=1, keepdims=True)
+    exp_diff_logits = np.exp(logits - max_logits)
+    p_matrix = exp_diff_logits/np.sum(exp_diff_logits, axis=1, keepdims=True)
+    return p_matrix
 
 # Step 64 - gather_correct_token_probs (not yet solved)
 # TODO: implement
