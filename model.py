@@ -508,8 +508,11 @@ def token_embedding_forward(token_ids, embedding_matrix):
 # Step 94 - token_embedding_backward (not yet solved)
 # TODO: implement
 
-# Step 95 - create_positional_embedding (not yet solved)
-# TODO: implement
+# Step 95 - create_positional_embedding
+def create_positional_embedding(block_size, d_model, scale=0.02):
+    """Initialize the learned positional embedding matrix P of shape (block_size, d_model)."""
+    # build a (block_size, d_model) matrix of small random values scaled by `scale`
+    return np.random.rand(block_size, d_model) * scale
 
 # Step 96 - slice_positional_embedding (not yet solved)
 # TODO: implement
