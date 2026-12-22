@@ -539,9 +539,9 @@ def add_token_and_positional_embeddings(token_emb, pos_emb):
 # Step 99 - create_qkv_projections
 def create_qkv_projections(d_model, d_head, scale=0.02):
     # return a dict with 'Wq','Wk','Wv', each of shape (d_model, d_head)
-    Wk = np.random.default_rng(0).random((d_model, d_head)) * scale
-    Wq = np.random.default_rng(1).random((d_model, d_head)) * scale
+    Wk = np.random.default_rng(1).random((d_model, d_head)) * scale
     Wv = np.random.default_rng(2).random((d_model, d_head)) * scale
+    Wq = np.random.default_rng(0).random((d_model, d_head)) * scale
 
     return {'Wk': Wk, 'Wq': Wq, 'Wv': Wv}
 
