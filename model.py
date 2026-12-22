@@ -599,11 +599,28 @@ def apply_causal_mask(scaled_scores, causal_mask):
     # return a (B,T,T) array where positions with causal_mask False are -inf...
     return np.where(causal_mask, scaled_scores, - np.inf)
 
-# Step 107 - softmax_attention_weights (not yet solved)
-# TODO: implement
+# Step 107 - softmax_attention_weights
+import numpy as np
 
-# Step 108 - attention_weighted_values (not yet solved)
-# TODO: implement
+def softmax_attention_weights(masked_scores):
+    """Row-wise stable softmax over the last axis of (B, T, T) scores."""
+    # apply numerically stable softmax along the last axis of masked_scores
+    maxi = np.max(masked_scores, axis=-1, keepdims=True)
+    diff = np.exp(masked_scores - maxi)
+    return diff/np.sum(diff, axis=-1, keepdims=True)
+
+# Step 108 - attention_weighted_values
+import numpy as np
+
+def attention_weighted_values(attn, v):
+    """Combine attention weights with values: out = attn @ V.
+
+    attn: (B, T, T) softmaxed attention weights
+    v:    (B, T, d_head) value vectors
+    returns: (B, T, d_head)
+    """
+    # mix the value vectors using the attention weights
+    return attn @ v
 
 # Step 109 - apply_output_projection (not yet solved)
 # TODO: implement
