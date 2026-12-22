@@ -389,8 +389,15 @@ def compute_dlogits(probs, targets):
 # Step 68 - derive_dw_on_paper (not yet solved)
 # TODO: implement
 
-# Step 69 - compute_dw_scatter_add (not yet solved)
-# TODO: implement
+# Step 69 - compute_dw_scatter_add
+import numpy as np
+
+def compute_dw_scatter_add(ids, dlogits, vocab_size):
+    """Scatter-add dlogits rows into dW at positions given by ids."""
+    # build a (vocab_size, vocab_size) dW and accumulate dlogits[b] into row ids[b].
+    dw = np.zeros((vocab_size, dlogits.shape[1]))
+    np.add.at(dw, ids, dlogits)
+    return dw
 
 # Step 70 - sgd_update_w
 import numpy as np
@@ -402,8 +409,17 @@ def sgd_update_w(w, dw, learning_rate):
 
     return new_w
 
-# Step 71 - run_one_training_step (not yet solved)
-# TODO: implement
+# Step 71 - run_one_training_step
+def run_one_training_step(w, ids, targets, learning_rate):
+    """Run forward, loss, backward, and SGD update once. Return {'w': new_w, 'loss': float}."""
+    # chain the upstream forward/loss/backward/update helpers into one step
+    logits = forward_logits_lookup(w, ids)
+    p_matrix = logits_to_probs_rowwise(logits)
+    loss = cross_entropy_loss(p_matrix, targets)
+    dw = compute_dlogits(p_matrix, targets)
+    new_w = sgd_update_w(w, dw, learning_rate)
+
+    return new_w
 
 # Step 72 - train_neural_bigram_loop (not yet solved)
 # TODO: implement
