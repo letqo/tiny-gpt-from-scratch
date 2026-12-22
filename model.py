@@ -545,8 +545,14 @@ def create_qkv_projections(d_model, d_head, scale=0.02):
 
     return {'Wk': Wk, 'Wq': Wq, 'Wv': Wv}
 
-# Step 100 - compute_query (not yet solved)
-# TODO: implement
+# Step 100 - compute_query
+import numpy as np
+
+def compute_query(x, w_q):
+    """Project x (B, T, d_model) into queries Q (B, T, d_head) using w_q."""
+    # project x into the query space using w_q
+    q = x @ w_q
+    return q
 
 # Step 101 - compute_key (not yet solved)
 # TODO: implement
