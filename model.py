@@ -583,8 +583,13 @@ def scale_attention_scores(scores, d_head):
     rescl_scores = scores/np.sqrt(d_head)
     return rescl_scores
 
-# Step 105 - build_causal_mask (not yet solved)
-# TODO: implement
+# Step 105 - build_causal_mask
+import numpy as np
+
+def build_causal_mask(seq_len):
+    """Return a (seq_len, seq_len) boolean lower-triangular mask."""
+    # build a (T, T) boolean mask where True marks allowed (query, key) pairs
+    return np.tril(np.ones((seq_len, seq_len))).astype('bool')
 
 # Step 106 - apply_causal_mask (not yet solved)
 # TODO: implement
