@@ -657,8 +657,15 @@ def choose_attention_head_config(d_model, n_heads):
     
     return {'n_heads':n_heads, 'd_head':d_model//n_heads, 'd_model': d_model}
 
-# Step 117 - create_multihead_qkv_projections (not yet solved)
-# TODO: implement
+# Step 117 - create_multihead_qkv_projections
+def create_multihead_qkv_projections(d_model, scale=0.02):
+    """Initialize Wq, Wk, Wv as (d_model, d_model) matrices for multi-head attention."""
+    # build a dict with keys 'Wq', 'Wk', 'Wv', each a scaled (d_model, d_model) random matrix
+    return {
+        'Wq': make_2d_random(d_model, d_model, 0) * scale,
+        'Wk': make_2d_random(d_model, d_model, 1) * scale,
+        'Wv': make_2d_random(d_model, d_model, 2) * scale
+    }
 
 # Step 118 - create_multihead_output_projection (not yet solved)
 # TODO: implement
