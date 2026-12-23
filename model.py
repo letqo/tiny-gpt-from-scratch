@@ -808,8 +808,11 @@ def ffn_linear_two_forward(a1, w2, b2):
 # Step 134 - ffn_backward (not yet solved)
 # TODO: implement
 
-# Step 135 - residual_forward (not yet solved)
-# TODO: implement
+# Step 135 - residual_forward
+def residual_forward(x, sublayer_out):
+    """Return x + sublayer_out for a residual connection."""
+    # add the sublayer output to its input to form a residual connection.
+    return sublayer_out + x
 
 # Step 136 - residual_backward (not yet solved)
 # TODO: implement
