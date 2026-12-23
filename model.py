@@ -472,8 +472,17 @@ def run_one_training_step(w, ids, targets, learning_rate):
 # Step 86 - layernorm_forward_normalize (not yet solved)
 # TODO: implement
 
-# Step 87 - layernorm_forward_affine (not yet solved)
-# TODO: implement
+# Step 87 - layernorm_forward_affine
+def layernorm_forward_affine(x, gamma, beta, eps):
+    """Run LayerNorm forward over rows of x with affine params gamma, beta."""
+    # normalize each row to zero mean / unit variance, then apply gamma and beta.
+    mean = x.mean(axis=-1, keepdims=True)
+    var = x.var(axis=-1, keepdims=True)
+    x_hat = (x - mean) / np.sqrt(var + eps)
+    y = gamma * x_hat + beta
+    cache = {'x': x, 'x_hat': x_hat, 'mean': mean, 'var': var,
+             'gamma': gamma, 'eps': eps}
+    return {'y': y, 'cache': cache}
 
 # Step 88 - layernorm_backward_subtract_mean (not yet solved)
 # TODO: implement
