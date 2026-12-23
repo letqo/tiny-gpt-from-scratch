@@ -835,8 +835,57 @@ def pre_layernorm_sublayer_forward(x, ln_params, sublayer_fn, sublayer_params):
     cache = {'x': x, 'ln_cache': ln['cache'], 'sublayer_cache': sub['cache']}
     return {'y': y, 'cache': cache}
 
-# Step 138 - transformer_block_forward (not yet solved)
-# TODO: implement
+# Step 138 - transformer_block_forward
+def attention_sublayer(x, params):
+    """Causal multi-head self-attention."""
+    B, T, d_model = x.shape
+    n_heads = params['n_heads']
+    d_head = d_model // n_heads
+
+    def split(z):
+        return z.reshape(B, T, n_heads, d_head).transpose(0, 2, 1, 3)
+
+    q = split(x @ params['Wq'])
+    k = split(x @ params['Wk'])
+    v = split(x @ params['Wv'])
+
+    scores = q @ k.transpose(0, 1, 3, 2) / np.sqrt(d_head)
+    mask = np.tril(np.ones((T, T))).astype(bool)
+    scores = np.where(mask, scores, -np.inf)
+    weights = np.exp(scores - scores.max(axis=-1, keepdims=True))
+    weights = weights / weights.sum(axis=-1, keepdims=True)
+    merged = (weights @ v).transpose(0, 2, 1, 3).reshape(B, T, d_model)
+
+    proj = multihead_output_projection_forward(merged, params['Wo'], params['bo'])
+    cache = {'x': x, 'q': q, 'k': k, 'v': v, 'weights': weights, 'proj_cache': proj['cache']}
+    return {'y': proj['out'], 'cache': cache}
+
+
+def ffn_sublayer(x, params):
+    """Position-wise feed-forward network."""
+    one = ffn_linear_one_forward(x, params['w1'], params['b1'])
+    a1, act_cache = ffn_activation_forward(one['h1'])
+    two = ffn_linear_two_forward(a1, params['w2'], params['b2'])
+    cache = {'one': one['cache'], 'act': act_cache, 'two': two['cache']}
+    return {'y': two['h2'], 'cache': cache}
+
+def transformer_block_forward(x, block_params):
+    """Run one pre-LN Transformer block forward.
+
+    Args:
+        x: ndarray of shape (B, T, d_model).
+        block_params: dict with keys 'ln1', 'attn', 'ln2', 'ffn'.
+
+    Returns:
+        dict with 'y' (B, T, d_model) and 'cache' with keys
+        'attn_branch' and 'ffn_branch'.
+    """
+    # compose pre-LN attention sublayer then pre-LN FFN sublayer with residuals
+    attn = pre_layernorm_sublayer_forward(x, block_params['ln1'], attention_sublayer, block_params['attn'])
+    ffn = pre_layernorm_sublayer_forward(
+    attn['y'], block_params['ln2'], ffn_sublayer, block_params['ffn'])
+    return {'y': ffn['y'],
+            'cache': {'attn_branch': attn['cache'], 'ffn_branch': ffn['cache']}}
 
 # Step 139 - transformer_block_backward (not yet solved)
 # TODO: implement
